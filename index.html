@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramas de Auditoría de Sistemas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .mermaid {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-2">Diagramas de Auditoría de Sistemas</h1>
+        <p class="text-center text-gray-500 mb-8">Representación visual de procesos, datos y flujos de control en NebulaSoft.</p>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2">1. Flujo de Gestión de Incidentes</h2>
+            <p class="text-gray-600 mb-4">
+                Este diagrama muestra los pasos para manejar un incidente de TI desde su detección hasta su resolución, incluyendo la clasificación y el escalamiento.
+            </p>
+            <div class="mermaid">
+                graph TD
+                    A[Usuario reporta un incidente] --> B{Recepción y registro};
+                    B --> C{Clasificación y Priorización};
+                    C --> D{Asignación a equipo técnico};
+                    D --> E{Análisis y diagnóstico};
+                    E --> F{Resolución y prueba};
+                    F --> G[Cierre del incidente y confirmación con usuario];
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2">2. Flujo de Gestión de Cambios</h2>
+            <p class="text-gray-600 mb-4">
+                El flujo de gestión de cambios detalla el proceso para implementar modificaciones en los sistemas, garantizando la seguridad y la estabilidad de la plataforma.
+            </p>
+            <div class="mermaid">
+                graph TD
+                    A[Solicitud de Cambio] --> B{Análisis y Clasificación};
+                    B --> C{Revisión y Aprobación};
+                    C -- "Aprobado" --> D[Planificación y Desarrollo];
+                    C -- "Rechazado" --> E[Cierre y Notificación];
+                    D --> F[Pruebas de Calidad y Seguridad];
+                    F --> G[Despliegue en Producción];
+                    G --> H[Cierre y Documentación];
+            </div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2">3. Diagrama de Relación de Datos (Módulos Académicos)</h2>
+            <p class="text-gray-600 mb-4">
+                Este diagrama de entidad-relación (ERD) representa las principales tablas de la base de datos y cómo se conectan para dar servicio a los módulos académicos.
+            </p>
+            <div class="mermaid">
+                erDiagram
+                    STUDENT ||--o{ ENROLLMENT : "participa en"
+                    COURSE ||--o{ ENROLLMENT : "tiene estudiantes en"
+                    TEACHER ||--o{ COURSE : "imparte"
+                    STUDENT {
+                        int studentId
+                        string name
+                        string email
+                    }
+                    COURSE {
+                        int courseId
+                        string title
+                    }
+                    TEACHER {
+                        int teacherId
+                        string name
+                    }
+                    ENROLLMENT {
+                        int studentId
+                        int courseId
+                        string grade
+                    }
+            </div>
+        </section>
+        
+        <div class="page-break"></div>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2">4. Flujo de Autorización y Acceso</h2>
+            <p class="text-gray-600 mb-4">
+                Este flujo de proceso muestra las etapas de autenticación de un usuario, desde el inicio de sesión hasta la concesión de permisos.
+            </p>
+            <div class="mermaid">
+                graph TD
+                    A[Usuario ingresa credenciales] --> B{Validación de credenciales};
+                    B -- "Credenciales válidas" --> C{Verificación de roles y permisos};
+                    B -- "Credenciales inválidas" --> D[Acceso Denegado];
+                    C --> E[Acceso Concedido a Recursos Autorizados];
+            </div>
+        </section>
+
+    </div>
+
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    </script>
+
+</body>
+</html>
